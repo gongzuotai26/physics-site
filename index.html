@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>物理学科网 · 知识点搜题与试卷专栏</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --primary:#2563eb; --text:#1f2430; --muted:#6b7280; --border:#e5e7eb; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+  header { background:#fff; border-bottom:1px solid var(--border); padding:12px 28px; display:flex; align-items:center; gap:24px; position:sticky; top:0; z-index:10; }
+  header h1 { font-size:18px; margin:0; color:var(--primary); }
+  nav { display:flex; gap:6px; flex:1; flex-wrap:wrap; }
+  nav button { background:none; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; color:var(--muted); }
+  nav button.active { background:#e6eeff; color:var(--primary); font-weight:600; }
+  main { max-width:1200px; margin:0 auto; padding:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .card h2 { font-size:16px; margin:0 0 14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, select { padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; }
+  input { flex:1; min-width:220px; }
+  .btn { background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .btn.secondary { background:#fff; color:var(--text); border:1px solid var(--border); }
+  .btn.small { padding:4px 10px; font-size:13px; }
+  .grid2 { display:grid; grid-template-columns:300px 1fr; gap:16px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:900px){ .grid2,.grid3{grid-template-columns:1fr;} }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:6px; background:#f1f3f7; margin-right:4px; }
+  .tag.easy { background:#e8f7ee; color:var(--ok); }
+  .tag.mid { background:#fff4e5; color:var(--warn); }
+  .tag.hard { background:#fdeaea; color:var(--bad); }
+  .tag.type { background:#e6eeff; color:var(--primary); }
+  .muted { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  .tree h3 { font-size:14px; margin:14px 0 6px; color:var(--text); }
+  .tree h3:first-child { margin-top:0; }
+  .tree-book { margin:6px 0; }
+  .tree-book > summary { cursor:pointer; font-size:13px; font-weight:600; padding:6px 8px; border-radius:6px; list-style:none; }
+  .tree-book > summary::-webkit-details-marker { display:none; }
+  .tree-book > summary::before { content:"▸ "; color:var(--muted); }
+  .tree-book[open] > summary::before { content:"▾ "; }
+  .tree-book > summary:hover { background:#f1f3f7; }
+  .tree-mod { margin:0 0 2px 12px; }
+  .tree-mod > summary { cursor:pointer; font-size:13px; padding:4px 8px; border-radius:6px; color:var(--text); list-style:none; }
+  .tree-mod > summary::-webkit-details-marker { display:none; }
+  .tree-mod > summary::before { content:"▸ "; color:var(--muted); }
+  .tree-mod[open] > summary::before { content:"▾ "; }
+  .tree-mod > summary:hover { background:#f1f3f7; }
+  .tree-mod .kp-item { padding-left:26px; font-size:13px; }
+  .kp-item { display:block; width:100%; text-align:left; background:none; border:none; padding:5px 8px; border-radius:6px; cursor:pointer; font-size:13px; color:var(--text); }
+  .kp-item:hover, .kp-item.active { background:#e6eeff; color:var(--primary); }
+  .empty { text-align:center; color:var(--muted); padding:40px 0; }
+  .hidden { display:none; }
+  .q-card { border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:12px; background:#fff; }
+  .q-card .q { line-height:1.7; }
+  .q-card, .q, .opts li, .answer, #bankList, .grid2 > * { min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+  .opts { margin:8px 0 0 0; padding-left:4px; list-style:none; }
+  .opts li { padding:4px 0; }
+  .answer { margin-top:10px; padding:10px 12px; background:#f6f8fc; border-radius:8px; line-height:1.7; }
+  .answer b { color:var(--ok); }
+  .pager { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+  .pill { font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid var(--border); background:#fff; margin:2px; display:inline-block; }
+  a { color:var(--primary); }
+  .chain { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
+  .chain-item { background:#f1f5ff; border:1px solid #dbe6ff; border-radius:8px; padding:6px 10px; font-size:13px; }
+  .field { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .field-name { font-weight:600; margin-bottom:4px; }
+  .field-mods { margin-top:10px; }
+  .mod-btn { cursor:pointer; background:#fff; }
+  .mod-btn:hover { background:#e6eeff; border-color:var(--primary); color:var(--primary); }
+  .fw-list { margin:6px 0 0; padding-left:18px; line-height:1.8; font-size:14px; }
+  .stat { text-align:center; }
+  .stat b { font-size:26px; display:block; color:var(--primary); }
+  .stat span { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>物理学科网</h1>
+  <nav id="nav">
+    <button data-view="home" class="active">首页</button>
+    <button data-view="framework">知识框架</button>
+    <button data-view="bank">题库搜题</button>
+    <button data-view="papers">试卷专栏</button>
+  </nav>
+</header>
+<main>
+
+<section id="view-home">
+  <div class="card">
+    <h2>初高中物理 · 按知识框架学习 · 各地真题试卷</h2>
+    <div class="row">
+      <input id="homeSearch" placeholder="输入知识点关键词，如：欧姆定律、电磁感应、浮力" />
+      <select id="homeStage"><option value="">全部学段</option><option>初中</option><option>高中</option></select>
+      <select id="homeDiff"><option value="">全部难度</option><option>易</option><option>中</option><option>难</option><option>未标注</option></select>
+      <button class="btn" id="homeBtn">搜题</button>
+    </div>
+  </div>
+  <div class="grid2" id="homeStageCards"></div>
+  <p class="muted" id="homeStats"></p>
+</section>
+
+<section id="view-bank" class="hidden">
+  <div class="grid2">
+    <div class="card tree">
+      <h2>知识点</h2>
+      <div id="bankTree"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row">
+          <input id="bankSearch" placeholder="搜索题干或知识点" />
+          <select id="bankStage"><option value="">全部学段</option><option>初中</option><option>高中</option></select>
+          <select id="bankDiff"><option value="">全部难度</option><option>易</option><option>中</option><option>难</option><option>未标注</option></select>
+          <select id="bankType"><option value="">全部题型</option></select>
+          <select id="bankPaper"><option value="">全部来源/试卷</option></select>
+          <select id="bankAns"><option value="">答案不限</option><option value="ans">有答案</option><option value="ana">有解析</option><option value="none">无答案</option></select>
+          <select id="bankSize"><option value="10">每页 10 题</option><option value="20">每页 20 题</option><option value="50">每页 50 题</option></select>
+          <button class="btn secondary small" id="bankReset">重置</button>
+        </div>
+        <div class="row" style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+          <label class="muted" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="selPage" style="min-width:0"> 全选本页</label>
+          <span class="muted" id="selCount">已选 0 题</span>
+          <button class="btn small" id="dlWord">下载所选（Word）</button>
+          <button class="btn secondary small" id="dlCsv">下载所选（Excel 表格）</button>
+          <button class="btn secondary small" id="dlAllWord">下载全部筛选结果（Word）</button>
+        </div>
+        <p class="muted" id="bankCount" style="margin:10px 0 0"></p>
+      </div>
+      <div id="bankList"></div>
+      <div class="pager" id="bankPager"></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-framework" class="hidden">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">知识框架</h2>
+      <div class="row" id="fwStageTabs"><button class="btn small" data-stage="初中">初中</button><button class="btn secondary small" data-stage="高中">高中</button></div>
+    </div>
+    <p class="muted" id="fwIntro"></p>
+    <div id="fwLogic" class="chain"></div>
+    <div id="fwFields"></div>
+  </div>
+  <div class="card hidden" id="juniorNotesCard">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">初三寒假教材讲义</h2><button class="btn secondary small" onclick="toggleNotes(this)">展开讲义</button></div>
+    <p class="muted">来自《初三寒假教材（教师版）》上、下册，含知识梳理、例题讲解与图片；原文标题层级不完整，内容按文档顺序排列。</p>
+    <div id="juniorNotes" class="hidden" style="line-height:1.8;font-size:14px"></div>
+  </div>
+  <div class="card hidden" id="fwDetail"></div>
+</section>
+
+<section id="view-papers" class="hidden">
+  <div class="card">
+    <h2>试卷专栏 · 站内浏览</h2>
+    <div class="row" style="margin-bottom:12px">
+      <select id="paperType"><option value="">全部类型</option><option>中考</option><option>高考</option><option>模拟</option><option>复习</option></select>
+      <select id="paperRegion"><option value="">全部地区</option></select>
+      <select id="paperYear"><option value="">全部年份</option></select>
+      <span class="muted" id="paperCount"></span>
+    </div>
+    <table><thead><tr><th>试卷</th><th>类型</th><th>地区</th><th>年份</th><th>站内题目</th><th></th></tr></thead><tbody id="paperBody"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>各地真题目录（外部链接）</h2>
+    <p class="muted">以下试卷尚未收录站内题目，点击地区名称会跳转到来源网站查看或下载原卷。</p>
+    <div id="catalogBody"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- 试卷详情 -->
+<div id="paperDetail" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;overflow:auto">
+  <div style="max-width:900px;margin:30px auto;background:#fff;border-radius:12px;padding:24px">
+    <div class="row" style="justify-content:space-between"><h2 id="pdTitle" style="margin:0"></h2><button class="btn secondary small" onclick="closePaper()">关闭</button></div>
+    <p class="muted" id="pdNote"></p>
+    <p class="muted" id="pdLink"></p>
+    <div id="pdQuestions"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="data-papers.js"></script>
+<script src="data-gaokao.js"></script>
+<script src="data-framework.js"></script>
+<script src="data-junior.js"></script>
+<script>
+// 合并由“试卷”文件夹 PDF 导入的试卷与题目
+if (window.PHYSICS_EXTRA) { PHYSICS.papers.push(...PHYSICS_EXTRA.papers); PHYSICS.questions.push(...PHYSICS_EXTRA.questions); }
+if (window.PHYSICS_GAOKAO) { PHYSICS.papers.push(...PHYSICS_GAOKAO.papers); PHYSICS.questions.push(...PHYSICS_GAOKAO.questions); }
+const $ = (id) => document.getElementById(id);
+if (window.PHYSICS_JUNIOR) {
+  PHYSICS.papers.push({ id: "junior", name: "初三寒假教材（上、下册）", type: "复习", region: "通用", year: "", link: "", note: "站内收录 " + PHYSICS_JUNIOR.questions.length + " 道例题与习题，讲义见“知识框架”页。" });
+  PHYSICS.questions.push(...PHYSICS_JUNIOR.questions);
+}
+const state = { bankKp: "", bankModule: "", page: 1, size: 10, selected: new Set() };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 题干中的插图只允许站内 img/ 目录的图片，其余按纯文本处理
+const rich = (s) => { const imgs = []; const t = esc(String(s ?? "").replace(/<img src="(img\/[\w\/.-]+)">/g, (_, p) => { imgs.push(`<img src="${p}" style="max-width:100%;max-height:260px;display:block;margin:6px 0">`); return "\u0000"; })); return t.replace(/\u0000/g, () => imgs.shift() || ""); };
+const diffTag = (d) => `<span class="tag ${d === "易" ? "easy" : d === "中" ? "mid" : d === "难" ? "hard" : ""}">${d}</span>`;
+const paperOf = (q) => PHYSICS.papers.find((p) => p.id === q.paper);
+const allKps = (stage) => Object.entries(PHYSICS.knowledge).filter(([s]) => !stage || s === stage).flatMap(([, mods]) => mods.flatMap((m) => m.kps));
+
+// ---------- 导航 ----------
+document.querySelectorAll("#nav button[data-view]").forEach((b) => b.onclick = () => showView(b.dataset.view));
+function showView(v) {
+  document.querySelectorAll("#nav button[data-view]").forEach((x) => x.classList.toggle("active", x.dataset.view === v));
+  ["home", "framework", "bank", "papers"].forEach((x) => $("view-" + x).classList.toggle("hidden", x !== v));
+}
+
+// ---------- 首页 ----------
+function renderHome() {
+  $("homeStageCards").innerHTML = Object.keys(PHYSICS.knowledge).map((s) => {
+    const n = PHYSICS.questions.filter((q) => q.stage === s).length;
+    return `<div class="card" style="cursor:pointer" onclick="showFramework('${s}')"><h2>${s}物理 · ${PHYSICS.framework[s].fields.length} 个领域 · ${PHYSICS.knowledge[s].length} 个模块</h2><div class="muted">查看知识框架，按知识点找题（站内 ${n} 道）</div></div>`;
+  }).join("");
+  $("homeStats").textContent = `站内共 ${PHYSICS.questions.length} 道题、${PHYSICS.papers.length} 份试卷；试卷列表见“试卷专栏”。`;
+}
+function searchFromHome() {
+  const kw = $("homeSearch").value.trim();
+  $("bankSearch").value = kw; $("bankStage").value = $("homeStage").value; $("bankDiff").value = $("homeDiff").value;
+  state.bankKp = ""; state.page = 1; showView("bank"); renderBank();
+}
+$("homeBtn").onclick = searchFromHome;
+$("homeSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") searchFromHome(); });
+
+// ---------- 题库 ----------
+state.treeOpen = new Set();
+window.treeToggle = (key, el) => { if (el.open) state.treeOpen.add(key); else state.treeOpen.delete(key); };
+const modCount = (s, m) => PHYSICS.questions.filter((q) => q.stage === s && m.kps.includes(q.kp)).length;
+function renderBankTree() {
+  const stage = $("bankStage").value;
+  const stages = Object.keys(PHYSICS.knowledge).filter((s) => !stage || s === stage);
+  $("bankTree").innerHTML = `<div style="margin-bottom:8px"><a href="#" onclick="state.bankKp='';state.page=1;renderBank();return false">全部题目</a></div>` + stages.map((s) => {
+    const mods = PHYSICS.knowledge[s];
+    const books = (PHYSICS.books[s] || []).map(([b, names]) => [b, names.map((n) => mods.find((m) => m.module === n)).filter(Boolean)]);
+    const rest = mods.filter((m) => !PHYSICS.bookOf[s + m.module]);
+    if (rest.length) books.push(["其他", rest]);
+    return `<h3>${s}</h3>` + books.map(([b, ms]) => {
+      const bk = JSON.stringify([s, b]);
+      return `<details class="tree-book" ${state.treeOpen.has(bk) ? "open" : ""} ontoggle="treeToggle('${esc(bk)}',this)"><summary>${esc(b)} <span class="muted">${ms.reduce((n, m) => n + modCount(s, m), 0)} 题</span></summary>` +
+        ms.map((m) => { const mk = JSON.stringify([s, m.module]); return `<details class="tree-mod" ${state.treeOpen.has(mk) ? "open" : ""} ontoggle="treeToggle('${esc(mk)}',this)"><summary>${esc(m.module)} <span class="muted">${modCount(s, m)}</span></summary>` +
+          m.kps.map((k) => `<button class="kp-item ${state.bankKp === k ? "active" : ""}" onclick="pickKp('${esc(k)}')">${esc(k)}</button>`).join("") + `</details>`; }).join("") + `</details>`;
+    }).join("");
+  }).join("");
+}
+window.openKpPath = (k) => {
+  for (const s of Object.keys(PHYSICS.knowledge)) for (const m of PHYSICS.knowledge[s]) if (m.kps.includes(k)) {
+    state.treeOpen.add(JSON.stringify([s, m.module]));
+    const b = PHYSICS.bookOf[s + m.module] || "其他";
+    state.treeOpen.add(JSON.stringify([s, b]));
+    $("bankStage").value = s;
+  }
+};
+window.pickKp = (k) => { state.bankKp = k; state.bankModule = ""; state.page = 1; renderBank(); };
+$("bankStage").onchange = () => { renderBankTree(); renderBank(); };
+["bankDiff", "bankType"].forEach((id) => $(id).onchange = () => { state.page = 1; renderBank(); });
+$("bankSearch").addEventListener("input", () => { state.page = 1; renderBank(); });
+$("bankReset").onclick = () => { ["bankSearch"].forEach((i) => $(i).value = ""); ["bankStage", "bankDiff", "bankType", "bankPaper", "bankAns"].forEach((i) => $(i).value = ""); state.bankKp = ""; state.bankModule = ""; state.selected.clear(); state.page = 1; renderBankTree(); renderBank(); };
+(function initPaperFilter() { const names = [...new Set(PHYSICS.questions.map((q) => q.source).filter(Boolean))]; $("bankPaper").innerHTML = `<option value="">全部来源/试卷</option>` + names.map((n) => `<option>${esc(n)}</option>`).join(""); })();
+["bankPaper", "bankAns"].forEach((id) => $(id).onchange = () => { state.page = 1; renderBank(); });
+$("bankSize").onchange = () => { state.size = +$("bankSize").value; state.page = 1; renderBank(); };
+(function initTypes() { const types = [...new Set(PHYSICS.questions.map((q) => q.type))]; $("bankType").innerHTML = `<option value="">全部题型</option>` + types.map((t) => `<option>${t}</option>`).join(""); })();
+
+function filtered() {
+  const kw = $("bankSearch").value.trim().toLowerCase();
+  const stage = $("bankStage").value, diff = $("bankDiff").value, type = $("bankType").value, paper = $("bankPaper").value, ans = $("bankAns").value;
+  return PHYSICS.questions.filter((q) =>
+    (!paper || (q.source || "") === paper) && (!ans || (ans === "ans" ? q.answer : ans === "ana" ? q.analysis : (!q.answer && !q.analysis))) &&
+    (!state.bankKp || q.kp === state.bankKp) && (!state.bankModule || ((PHYSICS.knowledge[q.stage] || []).find((x) => x.module === state.bankModule) || { kps: [] }).kps.includes(q.kp)) && (!stage || q.stage === stage) && (!diff || q.diff === diff) && (!type || q.type === type) &&
+    (!kw || q.q.toLowerCase().includes(kw) || q.kp.toLowerCase().includes(kw) || (q.source || "").toLowerCase().includes(kw)));
+}
+function renderBank() {
+  renderBankTree();
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / state.size));
+  if (state.page > pages) state.page = pages;
+  const slice = list.slice((state.page - 1) * state.size, state.page * state.size);
+  $("bankCount").textContent = `共 ${list.length} 道题${state.bankModule ? "（模块：" + state.bankModule + "）" : ""}${state.bankKp ? "（知识点：" + state.bankKp + "）" : ""}`;
+  $("bankList").innerHTML = slice.length ? slice.map((q) => questionHtml(q, true)).join("") : `<div class="card empty">没有符合条件的题目，可换一个知识点或清空筛选条件。</div>`;
+  $("selPage").checked = false; updateSelCount();
+  $("bankPager").innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button class="btn ${i + 1 === state.page ? "" : "secondary"} small" onclick="state.page=${i + 1};renderBank()">${i + 1}</button>`).join("") : "";
+}
+window.toggleSel = (id, on) => { if (on) state.selected.add(id); else state.selected.delete(id); updateSelCount(); };
+function updateSelCount() { $("selCount").textContent = `已选 ${state.selected.size} 题`; }
+$("selPage").onchange = () => { const on = $("selPage").checked; filtered().slice((state.page - 1) * state.size, state.page * state.size).forEach((q) => { if (on) state.selected.add(q.id); else state.selected.delete(q.id); }); document.querySelectorAll('#bankList input.sel').forEach((c) => { c.checked = on; }); updateSelCount(); };
+function questionHtml(q, withSel) {
+  const p = paperOf(q);
+  const letters = ["A", "B", "C", "D"];
+  return `<div class="q-card">
+    <div class="row" style="margin-bottom:8px">${withSel ? `<input type="checkbox" class="sel" ${state.selected.has(q.id) ? "checked" : ""} onchange="toggleSel('${esc(q.id)}',this.checked)" style="min-width:0">` : ""}<span class="tag type">${esc(q.stage)}</span>${diffTag(q.diff)}<span class="tag">${esc(q.type)}</span><span class="tag">${esc(q.kp)}</span></div>
+    <div class="q">${rich(q.q)}</div>
+    ${q.options ? `<ul class="opts">${q.options.map((o, i) => `<li><b>${letters[i]}.</b> ${rich(o)}</li>`).join("")}</ul>` : ""}
+    ${q.note ? `<div class="muted" style="margin-top:6px">注：${esc(q.note)}</div>` : ""}
+    <div class="answer"><b>答案：</b>${rich(q.answer)}<br><b>解析：</b>${rich(q.analysis)}<br><span class="muted">来源：${esc(q.source)}${p ? ` · <a href="#" onclick="openPaper('${p.id}');return false">${esc(p.name)}</a>` : ""}</span></div>
+  </div>`;
+}
+
+// ---------- 下载 ----------
+const plain = (s) => String(s ?? "").replace(/<img[^>]*>/g, "[图]").replace(/\s*\n\s*/g, " ").trim();
+async function embedImgs(html) {
+  const srcs = [...new Set([...html.matchAll(/<img src="([^"]+)"[^>]*>/g)].map((m) => m[1]))];
+  const map = {};
+  await Promise.all(srcs.map(async (s) => { try { const b = await (await fetch(encodeURI(s))).blob(); map[s] = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); } catch (e) { map[s] = ""; } }));
+  return html.replace(/<img src="([^"]+)"[^>]*>/g, (m, s) => map[s] ? `<img src="${map[s]}" style="max-width:520px">` : "[图]");
+}
+function download(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
+const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
+async function exportWord(list) {
+  const body = (await Promise.all(list.map(async (q, i) => {
+    const opts = (q.options || []).map(async (o, k) => `<p style="margin:2px 0 0 2em">${"ABCD"[k]}. ${await embedImgs(rich(o))}</p>`);
+    return `<div style="page-break-inside:avoid;margin-bottom:20px"><p style="margin:0"><b>${i + 1}.【${esc(q.stage)} · ${esc(q.kp)} · ${esc(q.type)}】</b> ${await embedImgs(rich(q.q))}</p>${(await Promise.all(opts)).join("")}<p style="margin:6px 0 0 0;color:#16a34a"><b>答案：</b>${await embedImgs(rich(q.answer)) || "—"}</p><p style="margin:2px 0 0 0"><b>解析：</b>${await embedImgs(rich(q.analysis)) || "—"}</p><p style="margin:2px 0 0 0;color:#6b7280;font-size:12px">来源：${esc(q.source)}</p></div>`;
+  }))).join("");
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>物理题目</title></head><body style="font-family:宋体,SimSun;line-height:1.8;font-size:14px"><h2 style="font-size:18px">物理题目与解析（共 ${list.length} 题）</h2>${body}</body></html>`;
+  download(`物理题目_${list.length}题_${stamp()}.doc`, new Blob(["\ufeff" + html], { type: "application/msword" }));
+}
+function exportCsv(list) {
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["题号", "学段", "知识点", "题型", "难度", "题干", "选项", "答案", "解析", "来源"]];
+  list.forEach((q, i) => rows.push([i + 1, q.stage, q.kp, q.type, q.diff, plain(q.q), (q.options || []).map((o, k) => `${"ABCD"[k]}.${plain(o)}`).join("\n"), plain(q.answer), plain(q.analysis), q.source]));
+  const csv = "\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
+  download(`物理题目_${list.length}题_${stamp()}.csv`, new Blob([csv], { type: "text/csv;charset=utf-8" }));
+}
+const bySel = () => PHYSICS.questions.filter((q) => state.selected.has(q.id));
+$("dlWord").onclick = async () => { const l = bySel(); if (!l.length) return alert("请先勾选题目"); await exportWord(l); };
+$("dlCsv").onclick = () => { const l = bySel(); if (!l.length) return alert("请先勾选题目"); exportCsv(l); };
+$("dlAllWord").onclick = async () => { const l = filtered(); if (!l.length) return alert("没有符合条件的题目"); if (l.length > 300 && !confirm(`将下载 ${l.length} 题，题目较多时需要等待较长时间，是否继续？`)) return; await exportWord(l); };
+
+// ---------- 知识点 ----------
+let fwStage = "初中";
+window.showFramework = (s) => { if (s) fwStage = s; showView("framework"); renderFramework(); };
+document.querySelectorAll("#fwStageTabs button").forEach((b) => b.onclick = () => { fwStage = b.dataset.stage; renderFramework(); });
+function renderFramework() {
+  const fw = PHYSICS.framework[fwStage];
+  const mods = PHYSICS.knowledge[fwStage];
+  document.querySelectorAll("#fwStageTabs button").forEach((b) => { b.className = b.dataset.stage === fwStage ? "btn small" : "btn secondary small"; });
+  $("fwIntro").textContent = `${fwStage}物理按“领域 → 模块 → 知识点”三层组织，共 ${mods.length} 个模块、${mods.reduce((n, m) => n + m.kps.length, 0)} 个知识点。点击模块查看学习逻辑，点击知识点查看对应题目。`;
+  $("fwLogic").innerHTML = fw.logic.map((l) => `<div class="chain-item">${esc(l)}</div>`).join("");
+  $("fwFields").innerHTML = fw.fields.map((f) => `<div class="field"><div class="field-name">${esc(f.name)}</div><div class="muted">${esc(f.idea)}</div><div class="field-mods">${f.modules.map((m) => `<button class="pill mod-btn" onclick="showModule('${esc(m)}')">${esc(m)}</button>`).join("")}</div></div>`).join("");
+  $("fwDetail").classList.add("hidden");
+  const jc = $("juniorNotesCard"), has = fwStage === "初中" && window.PHYSICS_JUNIOR;
+  jc.classList.toggle("hidden", !has);
+  if (has) $("juniorNotes").innerHTML = PHYSICS_JUNIOR.topics.map((t) => `<h3 style="margin:14px 0 6px">${esc(t.name)}</h3>` + t.notes.map((n) => `<div>${rich(n)}</div>`).join("")).join("");
+}
+window.showModule = (m) => {
+  const d = PHYSICS.framework[fwStage].modules[m] || {};
+  const kps = (PHYSICS.knowledge[fwStage].find((x) => x.module === m) || { kps: [] }).kps;
+  const nMod = PHYSICS.questions.filter((q) => q.stage === fwStage && kps.includes(q.kp)).length;
+  const kpHtml = `<button class="btn small" style="margin-bottom:8px" onclick="gotoModule('${esc(m)}','${fwStage}')">练习本模块全部题目（${nMod}）</button><br>` + kps.map((k) => { const n = PHYSICS.questions.filter((q) => q.kp === k).length; return `<button class="kp-item" style="display:inline-block;width:auto" onclick="gotoKp('${esc(k)}')">${esc(k)} <span class="muted">${n}</span></button>`; }).join(" ");
+  const list = (a) => a && a.length ? `<ul class="fw-list">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="muted">—</span>`;
+  $("fwDetail").innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(fwStage)} · ${esc(m)}</h2><button class="btn secondary small" onclick="$('fwDetail').classList.add('hidden')">收起</button></div>
+    <div class="grid3" style="margin-top:12px">
+      <div><b>为什么学</b>${list([d.why])}</div>
+      <div><b>建立在什么之上</b>${list([d.base])}</div>
+      <div><b>核心概念</b>${list(d.core)}</div>
+      <div><b>规律与公式</b>${list(d.laws)}</div>
+      <div><b>典型模型</b>${list(d.models)}</div>
+      <div><b>知识点与题目</b>${kpHtml}</div>
+    </div>`;
+  $("fwDetail").classList.remove("hidden");
+  $("fwDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+window.gotoKp = (k) => { ["bankSearch", "bankDiff", "bankType"].forEach((i) => $(i).value = ""); state.bankModule = ""; state.bankKp = k; state.page = 1; openKpPath(k); showView("bank"); renderBank(); };
+window.gotoModule = (m, stage) => { ["bankSearch", "bankDiff", "bankType"].forEach((i) => $(i).value = ""); $("bankStage").value = stage; state.bankKp = ""; state.bankModule = m; state.page = 1; state.treeOpen.add(JSON.stringify([stage, m])); state.treeOpen.add(JSON.stringify([stage, PHYSICS.bookOf[stage + m] || "其他"])); showView("bank"); renderBank(); };
+window.toggleNotes = (b) => { const el = $("juniorNotes"); const open = el.classList.toggle("hidden"); b.textContent = open ? "展开讲义" : "收起讲义"; };
+
+// ---------- 试卷专栏 ----------
+function initPaperFilters() {
+  const uniq = (f) => [...new Set(PHYSICS.papers.map(f))];
+  $("paperRegion").innerHTML = `<option value="">全部地区</option>` + uniq((p) => p.region).map((r) => `<option>${r}</option>`).join("");
+  $("paperYear").innerHTML = `<option value="">全部年份</option>` + uniq((p) => p.year).filter(Boolean).sort().reverse().map((y) => `<option>${y}</option>`).join("");
+  ["paperType", "paperRegion", "paperYear"].forEach((id) => $(id).onchange = renderPapers);
+}
+function renderPapers() {
+  const t = $("paperType").value, r = $("paperRegion").value, y = $("paperYear").value;
+  const list = PHYSICS.papers.filter((p) => (!t || p.type === t) && (!r || p.region === r) && (!y || String(p.year) === y));
+  $("paperCount").textContent = `共 ${list.length} 份`;
+  $("paperBody").innerHTML = list.map((p) => `<tr><td>${esc(p.name)}</td><td><span class="tag type">${p.type}</span></td><td>${esc(p.region)}</td><td>${p.year || "—"}</td><td>${PHYSICS.questions.filter((q) => q.paper === p.id).length} 题</td><td><button class="btn small" onclick="openPaper('${p.id}')">逐题浏览</button></td></tr>`).join("") || `<tr><td colspan="6" class="empty">没有符合条件的试卷</td></tr>`;
+  $("catalogBody").innerHTML = Object.entries(PHYSICS.catalog).map(([name, c]) =>
+    `<div style="margin-bottom:14px"><b>${esc(name)}</b> <span class="muted">（${c.items.length} 个地区/卷别）</span><br>` +
+    c.items.map((it) => `<a href="${c.url}" target="_blank" rel="noopener" class="pill" style="text-decoration:none">${esc(it)}</a>`).join("") + `</div>`).join("");
+}
+window.openPaper = (id) => {
+  const p = PHYSICS.papers.find((x) => x.id === id); if (!p) return;
+  const qs = PHYSICS.questions.filter((q) => q.paper === id);
+  $("pdTitle").textContent = p.name;
+  $("pdNote").textContent = `${p.type} · ${p.region}${p.year ? " · " + p.year : ""} · 站内收录 ${qs.length} 题。${p.note}`;
+  const local = !/^https?:/.test(p.link);
+  // 本地预览可以打开试卷 PDF；发布到网上后 PDF 不随网站上传，只显示说明
+  const ONLINE = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (local && ONLINE) { $("pdLink").innerHTML = p.link ? '试卷 PDF 原件未包含在在线版中，题目和答案已在下方逐题列出；需要原件请联系网站维护者。' : ""; }
+  else $("pdLink").innerHTML = (p.link ? `${local ? "原 PDF（本地文件）" : "原卷页面"}：<a href="${local ? encodeURI(p.link) : p.link}" target="_blank" rel="noopener">${local ? "打开原卷" : p.link}</a>` : "") + (p.linkAnswer ? `　<a href="${encodeURI(p.linkAnswer)}" target="_blank" rel="noopener">打开答案版</a>` : "");
+  $("pdQuestions").innerHTML = qs.map((q, i) => questionHtml(q).replace("<div class=\"q-card\">", `<div class="q-card"><div class="muted">第 ${i + 1} 题</div>`)).join("") || `<div class="empty">该试卷暂无站内题目</div>`;
+  $("paperDetail").classList.remove("hidden");
+};
+window.closePaper = () => $("paperDetail").classList.add("hidden");
+$("paperDetail").addEventListener("click", (e) => { if (e.target === $("paperDetail")) closePaper(); });
+
+renderHome(); renderBank(); renderFramework(); initPaperFilters(); renderPapers();
+if (location.hash === "#初中" || location.hash === "#高中") showFramework(decodeURIComponent(location.hash.slice(1)));
+if (location.hash === "#bank") showView("bank");
+</script>
+</body>
+</html>
