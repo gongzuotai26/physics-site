@@ -191,10 +191,13 @@
 <script src="data-framework.js"></script>
 <script src="data-junior.js"></script>
 <script src="data-new.js"></script>
+<script src="data-fdocx.js"></script>
 <script>
 // 合并由“试卷”文件夹 PDF 导入的试卷与题目
 if (window.PHYSICS_EXTRA) { PHYSICS.papers.push(...PHYSICS_EXTRA.papers); PHYSICS.questions.push(...PHYSICS_EXTRA.questions); }
 if (window.PHYSICS_GAOKAO) { PHYSICS.papers.push(...PHYSICS_GAOKAO.papers); PHYSICS.questions.push(...PHYSICS_GAOKAO.questions); }
+// 合并 F 盘教学资料（Word 教师版/解析版）导入的题目
+if (window.PHYSICS_FDOCX) { PHYSICS.papers.push(...PHYSICS_FDOCX.papers); PHYSICS.questions.push(...PHYSICS_FDOCX.questions); }
 const $ = (id) => document.getElementById(id);
 if (window.PHYSICS_JUNIOR) {
   PHYSICS.papers.push({ id: "junior", name: "初三寒假教材（上、下册）", type: "复习", region: "通用", year: "", link: "", note: "站内收录 " + PHYSICS_JUNIOR.questions.length + " 道例题与习题，讲义见“知识框架”页。" });
